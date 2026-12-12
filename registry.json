@@ -1,0 +1,38 @@
+{
+  "knowledge": {
+    "url": "http://knowledge:8001/mcp",
+    "tools": {
+      "search_knowledge": {
+        "roles": [
+          "analyst",
+          "admin"
+        ],
+        "description": "Search synthetic company policy",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "service_status": {
+        "roles": [
+          "admin"
+        ],
+        "description": "Check synthetic service health",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

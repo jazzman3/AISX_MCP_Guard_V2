@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["audit:/app/data"]
+    depends_on: [knowledge]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 512m
+    pids_limit: 128
+    networks: [backend, outbound]
+  knowledge:
+    build: .
+    command: ["python", "knowledge.py"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    pids_limit: 64
+    networks: [backend]
+networks:
+  backend:
+    internal: true
+  outbound: {}
+volumes:
+  audit:
